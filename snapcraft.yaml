@@ -1,14 +1,14 @@
 name: webrtsp-camera-streamer
 base: core24
-summary: Streams video from camera to browser
+summary: Streams video from a camera to a web browser
 adopt-info: restreamer
 description: |
-  Can be used to turn your Raspberry Pi with attached CSI-2 Camera into WebRTSP IP Camera.
-  Supports any camera device supported by libcamera.
-  Can act as remote Agent for WebRTSP server (https://snapcraft.io/rtsp-to-webrtsp)
+  Turns a Raspberry Pi with a CSI-2 camera, or any device with a USB webcam, into a WebRTSP IP camera.
+  Runs as a standalone WebRTSP server or as a remote agent for an external WebRTSP server.
 
-  To try, install snap and open http://localhost:5080 in your browser.
+  To try it, install the snap and open http://localhost:5080 in your browser.
 
+  **Compatible servers:** https://snapcraft.io/rtsp-to-webrtsp, https://snapcraft.io/webrtsp-signaling-server
   **Config file location:** /var/snap/webrtsp-camera-streamer/common/camera-streamer.conf
 
 license: GPL-3.0
@@ -17,8 +17,7 @@ confinement: strict
 
 platforms:
   arm64:
-#  armhf: # libx264 requires exacstack on armhf
-#  amd64:
+  amd64:
 
 layout:
   /opt/${CRAFT_PROJECT_NAME}/lib:
@@ -60,7 +59,7 @@ parts:
       - -Drtsp_server=disabled
       - -Dgst-examples=disabled
       - -Dpython=disabled
-      - -Dgpl=disabled
+      - -Dgpl=enabled
       - -Dbenchmarks=disabled
       - -Dtools=disabled
       - -Dqt5=disabled
